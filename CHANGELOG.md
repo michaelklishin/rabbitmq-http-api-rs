@@ -2,7 +2,17 @@
 
 ## v0.94.0 (in development)
 
-No changes yet.
+### Enhancements
+
+ * Alternative Base64 libraries: with `default-features = false`,
+ * the client uses the `base64` crate
+   instead of the default `rbase64` which depend on `mimalloc`
+
+   GitHub issue: [#125](https://github.com/michaelklishin/rabbitmq-http-api-rs/issues/125)
+
+### Dependencies
+
+ * `rbase64` is now used without its `parallel` feature, so `rayon` is no longer a dependency
 
 ## v0.93.0 (Oct 9, 2026)
 

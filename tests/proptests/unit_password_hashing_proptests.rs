@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use base64::{Engine, prelude::BASE64_STANDARD};
 use proptest::prelude::*;
 use proptest::test_runner::Config as ProptestConfig;
 use rabbitmq_http_client::password_hashing::{
@@ -140,7 +141,7 @@ proptest! {
         password in arb_password()
     ) {
         let result1 = base64_encoded_salted_password_hash_sha256(&salt, &password);
-        prop_assert!(rbase64::decode(&result1).is_ok());
+        prop_assert!(BASE64_STANDARD.decode(&result1).is_ok());
     }
 
     #[test]
@@ -149,7 +150,7 @@ proptest! {
         password in arb_password()
     ) {
         let result1 = base64_encoded_salted_password_hash_sha512(&salt, &password);
-        prop_assert!(rbase64::decode(&result1).is_ok());
+        prop_assert!(BASE64_STANDARD.decode(&result1).is_ok());
     }
 
     #[test]
@@ -170,7 +171,7 @@ proptest! {
     ) {
         let raw_hash = salted_password_hash_sha256(&salt, &password);
         let base64_hash = base64_encoded_salted_password_hash_sha256(&salt, &password);
-        let decoded = rbase64::decode(&base64_hash).unwrap();
+        let decoded = BASE64_STANDARD.decode(&base64_hash).unwrap();
         prop_assert_eq!(raw_hash, decoded);
     }
 
@@ -225,7 +226,7 @@ proptest! {
         prop_assert!(result1.is_ok());
 
         let hash = result1.unwrap();
-        prop_assert!(rbase64::decode(&hash).is_ok());
+        prop_assert!(BASE64_STANDARD.decode(&hash).is_ok());
     }
 
     #[test]
@@ -281,7 +282,7 @@ proptest! {
         prop_assert!(result1.starts_with(&salt));
 
         let result2 = base64_encoded_salted_password_hash_sha256(&salt, "");
-        prop_assert!(rbase64::decode(&result2).is_ok());
+        prop_assert!(BASE64_STANDARD.decode(&result2).is_ok());
     }
 
     #[test]
@@ -290,9 +291,9 @@ proptest! {
         unicode_chars in prop::string::string_regex(r"[αβγδεζηθικλμνξοπρστυφχψω]{1,20}").unwrap()
     ) {
         let result1 = base64_encoded_salted_password_hash_sha256(&salt, &unicode_chars);
-        prop_assert!(rbase64::decode(&result1).is_ok());
+        prop_assert!(BASE64_STANDARD.decode(&result1).is_ok());
 
         let result2 = base64_encoded_salted_password_hash_sha512(&salt, &unicode_chars);
-        prop_assert!(rbase64::decode(&result2).is_ok());
+        prop_assert!(BASE64_STANDARD.decode(&result2).is_ok());
     }
 }
