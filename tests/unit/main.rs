@@ -13,6 +13,7 @@ mod unit_new_types_tests;
 mod unit_node_memory_footprint_tests;
 mod unit_overview_crypto_lib_version_tests;
 mod unit_pagination_tests;
+mod unit_password_hashing_tests;
 mod unit_plugin_list_tests;
 mod unit_policy_target_tests;
 mod unit_policy_tests;

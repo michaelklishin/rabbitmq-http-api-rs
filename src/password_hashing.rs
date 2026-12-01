@@ -21,6 +21,7 @@
 //! See the [Credentials and Passwords guide](https://rabbitmq.com/docs/passwords/).
 //!
 
+use crate::base64_encoding;
 use rand::Rng;
 use ring::digest::{Context, SHA256, SHA512};
 use std::fmt;
@@ -67,7 +68,7 @@ pub fn base64_encoded_salted_password_hash(
         HashingAlgorithm::SHA256 => salted_password_hash_sha256(salt, password),
         HashingAlgorithm::SHA512 => salted_password_hash_sha512(salt, password),
     };
-    rbase64::encode(salted.as_slice())
+    base64_encoding::encode(&salted)
 }
 
 ///

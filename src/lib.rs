@@ -51,6 +51,7 @@ pub mod error;
 /// Transformers are functions that mutate (transform) [definition sets](https://www.rabbitmq.com/docs/definitions)
 pub mod transformers;
 
+mod base64_encoding;
 /// Builder for the RabbitMQ-specific URIs
 pub mod uris;
 mod utils;

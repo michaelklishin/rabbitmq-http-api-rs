@@ -57,6 +57,21 @@ rabbitmq_http_client = { version = "0.93.0", default-features = false, features 
 
 Add `hickory-dns` to use the [Hickory DNS](https://github.com/hickory-dns/hickory-dns) resolver.
 
+### Base64 Backend
+
+By default, this client uses [`rbase64`](https://crates.io/crates/rbase64) to
+Base64-encode [password hashes](https://www.rabbitmq.com/docs/passwords#computing-password-hash).
+
+`rbase64` can conflict with other crates or applications
+because it sets the default allocator to [`mimalloc`](https://crates.io/crates/mimalloc).
+
+With `default-features = false`,
+the client uses the [`base64`](https://crates.io/crates/base64) crate instead.
+
+```toml
+rabbitmq_http_client = { version = "0.93.0", default-features = false, features = ["async", "native-tls"] }
+```
+
 
 ## Async Client
 

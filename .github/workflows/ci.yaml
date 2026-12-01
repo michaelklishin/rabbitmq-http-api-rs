@@ -53,6 +53,25 @@ jobs:
       - name: Lint (rustfmt)
         run: cargo fmt --all --check
 
+  without_rbase64:
+    name: Lint and test without rbase64
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: taiki-e/install-action@nextest
+
+      - name: Lint (clippy)
+        run: cargo clippy --no-default-features --features blocking,async,native-tls --all-targets -- -D warnings
+
+      - name: Unit and property-based tests
+        run: cargo nextest run --cargo-profile ci --no-default-features --features blocking,async,native-tls -E 'binary(unit) + binary(proptests)'
+
   build:
     name: Build and test
     strategy:
